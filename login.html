@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" >
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+
+        <div class="container">
+            <img
+            src="images/image.jpg"
+            alt="Website logo"
+            class="logo"
+            >
+            <button
+            class="navbar-toggler bg-danger"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-label="Toggle navigation"
+            >
+            <span class="navbar-toggler-icon"></span>
+
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="menu">
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="index.html">
+                            Home
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="list.html">
+                            List
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link active-link" href="login.html">
+                            Login
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+    <section class="login-page">
+        <div class="form-box" id="loginBox">
+
+            <h1>
+                LOGIN
+            </h1>
+
+            <input
+            type="email"
+            placeholder="Email"
+            aria-label="Email"
+            >
+
+            <input
+            type="password"
+            placeholder="Password"
+            aria-label="Password"
+            >
+
+            <div class="form-options">
+
+                <label>
+
+                    <input type="checkbox">
+
+                    Remember me
+
+                </label>
+
+                <a href="#">
+                    Forgot password?
+                </a>
+
+            </div>
+
+            <!-- LOGIN BUTTON -->
+
+            <button onclick="validateLogin()">
+
+                LOGIN
+
+            </button>
+
+            <p>
+
+                Don't have an account?
+
+                <span onclick="showSignup()">
+
+                    Sign Up
+
+                </span>
+
+            </p>
+
+        </div>
+
+        <!-- SIGNUP BOX -->
+
+        <div class="form-box hidden" id="signupBox">
+
+            <h1>
+                CREATE AN ACCOUNT
+            </h1>
+
+            <input
+            type="text"
+            placeholder="Name"
+            aria-label="Name"
+            >
+
+            <input
+            type="email"
+            placeholder="Email"
+            aria-label="Signup Email"
+            >
+
+            <input
+            type="password"
+            placeholder="Password"
+            aria-label="Signup Password"
+            >
+
+            <input
+            type="password"
+            placeholder="Confirm Password"
+            aria-label="Confirm Password"
+            >
+
+            <!-- SIGNUP BUTTON -->
+
+            <button onclick="validateSignup()">
+
+                SIGN UP
+
+            </button>
+
+            <p>
+
+                Already have an account?
+
+                <span onclick="showLogin()">
+
+                    Login
+
+                </span>
+
+            </p>
+
+        </div>
+
+    </section>
+    <script>
+        function showSignup(){
+
+            document.getElementById("loginBox").classList.add("hidden");
+
+            document.getElementById("signupBox").classList.remove("hidden");
+        }
+        function showLogin(){
+
+            document.getElementById("signupBox").classList.add("hidden");
+
+            document.getElementById("loginBox").classList.remove("hidden");
+        }
+        function validateLogin(){
+
+            let email =
+            document.querySelector("#loginBox input[type='email']").value;
+
+            let password =
+            document.querySelector("#loginBox input[type='password']").value;
+
+            if(email === "" || password === ""){
+                alert("Please fill all login details");
+            }
+            else{
+                // Simple logic: if a user logs in, try to use their previously saved name, or extract from email
+                let name = localStorage.getItem('signupName') || email.split('@')[0];
+                localStorage.setItem('userName', name);
+                window.location.href = "list.html";
+            }
+        }
+        function validateSignup(){
+
+            let inputs =
+            document.querySelectorAll("#signupBox input");
+
+            let empty = false;
+
+            inputs.forEach(function(input){
+
+                if(input.value === ""){
+
+                    empty = true;
+                }
+
+            });
+
+            if(empty){
+                alert("Please fill all signup details");
+            }
+            else{
+                // Save the name for profile
+                let nameInput = document.querySelector("#signupBox input[type='text']").value;
+                localStorage.setItem('signupName', nameInput);
+                localStorage.setItem('userName', nameInput);
+                window.location.href = "list.html";
+            }
+        }
+
+    </script>
+    <script src="script.js"></script>
+    <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <footer class="footer">
+
+    <p>
+        © 2026 SCREAM HORROR • Watch Nightmares Everywhere
+    </p>
+
+</footer>
+</body>
+
+</html>
